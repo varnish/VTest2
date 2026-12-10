@@ -30,6 +30,10 @@
 
 #include "builtin_cert.h"
 
+#if OPENSSL_VERSION_NUMBER < 0x40100000L
+#  define ASN1_STRING_get_length(x)	((size_t)ASN1_STRING_length(x))
+#endif
+
 struct tls_server {
 	unsigned		magic;
 #define TLS_SERVER_MAGIC	0x4a1f6cec
@@ -1064,7 +1068,7 @@ get_subject_alt_names(struct tlsconn *c, X509 *x, struct vtclog *vl)
 			q = ASN1_STRING_get0_data(n->d.ip);
 			AN(q);
 
-			if (inet_ntop(ASN1_STRING_length(n->d.ip) == 16 ? AF_INET6 : AF_INET,
+			if (inet_ntop(ASN1_STRING_get_length(n->d.ip) == 16 ? AF_INET6 : AF_INET,
 			    q, b, INET6_ADDRSTRLEN) == 0)
 				continue;
 
