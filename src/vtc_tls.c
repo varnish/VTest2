@@ -19,6 +19,7 @@
 #include <openssl/ocsp.h>
 #include <openssl/x509v3.h>
 
+#include <sys/socket.h>
 #include <arpa/inet.h>
 
 #include "vtc.h"
