@@ -882,7 +882,7 @@ do {									\
 	sp++;								\
 	AN(*sp);							\
 	STRTOU32(n, *sp, p, v, c);					\
-	if (l && n >= (1U << l))					\
+	if (l > 0 && n >= (1U << l))					\
 		vtc_fatal(v,						\
 		    c " must be a %d-bits integer (found %s)", l, *sp);	\
 } while (0)
